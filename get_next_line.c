@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zeayverd <zeayverd@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ranayverdi <ranayverdi@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/02 12:45:46 by zeayverd          #+#    #+#             */
-/*   Updated: 2025/09/15 19:06:57 by zeayverd         ###   ########.fr       */
+/*   Updated: 2025/09/16 18:43:43 by ranayverdi       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,55 +37,55 @@ char	*read_and_save(int fd, char *str)
 	return (str);
 }
 
-char	*extract_line(char *str)
+char    *extract_line(char *str)
 {
-	int		i;
-	char	*line;
+    char    *line;
+    size_t  i;
+    size_t  j;
 
-	if (!str[i])
-		return (NULL);
-	i = 0;
-	while (str[i] && str[i] != '\n')
-		i++;
-	line = malloc(i + 2);
-	if (!line)
-		return (NULL);
-	i = 0;
-	while (str[i] && str[i] != '\n')
-	{
-		line[i] = str[i];
-		i++;
-	}
-	if (str[i] == '\n')
-		line[i++] = '\n';
-	line[i] = '\0';
-	return (line);
+    if (!str || !*str)
+        return (NULL);
+    i = 0;
+    while (str[i] && str[i] != '\n')
+        i++;
+    if (str[i] == '\n')
+        i++;
+    line = (char *)malloc(sizeof(char) * (i + 1));
+    if (!line)
+        return (NULL);
+    j = 0;
+    while (j < i)
+    {
+        line[j] = str[j];
+        j++;
+    }
+    line[j] = '\0';
+    return (line);
 }
-
-char	*save_remaining(char *str)
+char    *save_remaining(char *str)
 {
-	int		i;
-	int		j;
-	char	*remaining;
-
-	i = 0;
-	while (str[i] && str[i] != '\n')
-		i++;
-	if (!str[i])
-	{
-		free(str);
-		return (NULL);
-	}
-	remaining = malloc(ft_strlen(str) - i + 1);
-	if (!remaining)
-		return (NULL);
-	i++;
-	j = 0;
-	while (str[i])
-		remaining[j++] = str[i++];
-	remaining[j] = '\0';
-	free(str);
-	return (remaining);
+    char    *remaining;
+    size_t  i;
+    size_t  j;
+    
+    i = 0;
+    while (str[i] && str[i] != '\n')
+        i++;
+    if (!str[i])
+    {
+        free(str);
+        return (NULL);
+    }
+    remaining = (char *)malloc(sizeof(char) * (ft_strlen(str) - i));
+    if (!remaining)
+        return (NULL);
+    i++;
+    j = 0;
+    while (str[i])
+        remaining[j++] = str[i++];
+    remaining[j] = '\0';
+    free(str);
+    return (remaining);
 }
 char	*get_next_line(int fd)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zeayverd <zeayverd@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ranayverdi <ranayverdi@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/02 12:48:04 by zeayverd          #+#    #+#             */
-/*   Updated: 2025/09/15 15:52:36 by zeayverd         ###   ########.fr       */
+/*   Updated: 2025/09/17 00:06:50 by ranayverdi       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,8 @@
 # include <unistd.h>
 
 size_t	ft_strlen(const char *s);
-void	*ft_calloc(size_t count, size_t size);
-char	*ft_get_next_line(int fd);
+char	*get_next_line(int fd);
 char	*ft_strchr(const char *s, int c);
-char	*ft_strjoin(char const *s1, char const *s2);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-
+char	*ft_strjoin(char *s1, char *s2);
+char    *ft_strdup(const char *s1);
 #endif
